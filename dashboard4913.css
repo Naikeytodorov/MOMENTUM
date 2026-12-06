@@ -147,3 +147,10 @@ html body #edit47.manage4102 .logsave{margin:12px 0 0!important;width:100%}
 @media(max-width:400px){html body #edit47.manage4102 form{padding:12px!important}#edit47.manage4102 .libraryrow4102{gap:5px;padding:7px}#edit47.manage4102 .libraryactions4102 button{width:30px}#edit47.manage4102 .libraryrow4102 strong{font-size:12px;padding-left:5px}}
 html body :is(button,input,select,textarea,a,[tabindex],[role=button]):focus{outline:none!important}
 html body :is(input,textarea,[contenteditable=true]):focus,html[data-focus4102=keyboard] body :is(button,input,select,textarea,a,[tabindex],[role=button]):focus-visible{outline:2px solid var(--theme-ff482e,#ff482e)!important;outline-offset:2px!important}
+
+/* 4.10.3 compact food entry */
+html body .foodgrid4103{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0;align-items:stretch}
+html body .foodgrid4103>label{grid-column:span 2;display:flex!important;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;margin:0!important;padding:10px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:12px;box-sizing:border-box;text-transform:capitalize}
+html body .foodgrid4103>label:nth-child(n+4){grid-column:span 3}
+html body .foodgrid4103 input{width:100%!important;min-width:0!important;box-sizing:border-box;margin:0!important;text-align:center}
+@media(max-width:360px){html body .foodgrid4103>label{grid-column:span 3}html body .foodgrid4103>label:last-child{grid-column:span 6}}
