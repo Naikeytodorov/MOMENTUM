@@ -183,3 +183,12 @@ html body[data-screen=Workouts] #view .card.completed4811:not(.expanded) .comple
 <script>
 (()=>{const seen=new WeakSet();const ro=new ResizeObserver(entries=>{for(const {target:t,contentRect:r} of entries){if(!r.width||!r.height)continue;const w=r.width,h=r.height; t.setAttribute('viewBox',`0 0 ${w} ${h}`);for(const el of t.querySelectorAll('path,polygon,polyline,circle')){if(!el.dataset.originalSpark){el.dataset.originalSpark=JSON.stringify(Object.fromEntries(['d','points','cx','cy','r'].filter(a=>el.hasAttribute(a)).map(a=>[a,el.getAttribute(a)])))}const a=JSON.parse(el.dataset.originalSpark);const x=v=> 10+ (Number(v)-12)*(Math.max(1,w-20))/256;const y=v=> 8+(Number(v)-12)*(Math.max(1,h-16))/60;if(a.cx){el.setAttribute('cx',x(a.cx));el.setAttribute('cy',y(a.cy));el.setAttribute('r',a.r)}if(a.points)el.setAttribute('points',a.points.trim().split(/\s+/).map(p=>{const [u,v]=p.split(',');return `${x(u)},${y(v)}`}).join(' '));if(a.d){const m=a.d.match(/^M12 (\d+) H268$/);if(m)el.setAttribute('d',`M10 ${y(m[1])} H${w-10}`)}}}});const scan=()=>document.querySelectorAll('svg.spark').forEach(t=>{if(!seen.has(t)){seen.add(t);ro.observe(t)}});new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
+
+<style>
+body[data-screen=Workouts] .liftform482 .setrow4929 input.previousValue4119,
+body[data-screen=Workouts] .liftform482 .previousSet4119 .setnum4929 {color:#ffd54a!important;-webkit-text-fill-color:#ffd54a!important}
+body[data-screen=Workouts] .liftform482 .previousHint4119{display:block;color:#ffd54a!important;margin:0 0 8px}
+html[data-display=light] body[data-screen=Workouts] .liftform482 .setrow4929 input.previousValue4119,
+html[data-display=light] body[data-screen=Workouts] .liftform482 .previousSet4119 .setnum4929,
+html[data-display=light] body[data-screen=Workouts] .liftform482 .previousHint4119 {color:#97620a!important;-webkit-text-fill-color:#97620a!important}
+</style>
