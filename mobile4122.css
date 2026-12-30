@@ -1,0 +1,48 @@
+/* Mobile Safari zooms focused controls whose computed text size is below 16px.
+   Important layer wins over older unlayered component overrides. Manual pinch
+   zoom remains available; desktop typography is untouched. */
+@layer momentum-mobile-inputs {
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]),
+    textarea, select, [contenteditable]:not([contenteditable=false]) {
+      font-size: max(16px, 1em) !important;
+    }
+    dialog.manageMeals4106 .manageGrid4110 input {
+      font-size: max(22px, 1em) !important;
+    }
+  }
+  /* A soft keyboard reduces the visual viewport, not necessarily the layout
+     viewport. Constrain the open popup to the actual visible rectangle. */
+  html[data-soft-keyboard] body dialog[open]:not(#drawer47) {
+    position: fixed !important;
+    inset: calc(var(--keyboard-top) + 10px) 0 calc(var(--keyboard-bottom) + 10px) !important;
+    margin: auto !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: max(0px, calc(var(--keyboard-height) - 20px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 12px;
+  }
+  html[data-soft-keyboard] #overlay #logbody {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html[data-soft-keyboard] #fastsettings4911 form {
+    overflow: visible !important;
+  }
+  html[data-soft-keyboard] #betaGate {
+    inset: var(--keyboard-top) 0 var(--keyboard-bottom) !important;
+    place-items: safe center;
+  }
+  /* Allow normal document scrolling for inline edits; don't let the fixed
+     navigation overlap an active field above the keyboard. */
+  html[data-soft-keyboard] body:not(:has(dialog[open])) main {
+    padding-bottom: max(100px, calc(var(--keyboard-bottom) + 24px)) !important;
+  }
+  html[data-soft-keyboard] .bottom {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
